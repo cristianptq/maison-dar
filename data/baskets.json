@@ -1,0 +1,236 @@
+[
+  {
+    "id": "multumesc-din-inima",
+    "name": "Mulțumesc din inimă",
+    "tier": "Mică bucurie",
+    "tierId": "small",
+    "price": 149,
+    "occasion": ["Mulțumesc", "Aniversare"],
+    "alcohol": false,
+    "stock": "available",
+    "bestseller": true,
+    "description": "Un gest mic, cu gust bun și multă recunoștință.",
+    "photos": [
+      {"url":"https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1200&q=85","alt":"Coș cadou cu delicatese și flori uscate"},
+      {"url":"https://images.unsplash.com/photo-1607083206968-13611e3d76db?auto=format&fit=crop&w=1000&q=85","alt":"Detaliu cu produse artizanale pentru cadou"},
+      {"url":"https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=1000&q=85","alt":"Cadou împachetat cu hârtie și panglică"}
+    ],
+    "items": [
+      {"name":"Miere de salcâm","amount":"250 g","producer":"Stupina Dealul Florilor"},
+      {"name":"Biscuiți cu unt și vanilie","amount":"150 g","producer":"Cuptorul Bunicii"},
+      {"name":"Ceai de plante, amestec de casă","amount":"40 g","producer":"Plante de Acasă"},
+      {"name":"Ciocolată artizanală cu lapte","amount":"80 g","producer":"Atelier Cacao"}
+    ],
+    "ingredients":"Miere 100%; făină de grâu, unt (lapte), zahăr, ou, vanilie; plante uscate; masă de cacao, zahăr, lapte praf.",
+    "allergens":"Conține gluten, lapte și ou. Poate conține urme de nuci.",
+    "producerContact":"Contact producători: [completează datele de contact înainte de lansare]. Verifică lotul și eticheta fiecărui produs."
+  },
+  {
+    "id": "pauza-de-cafea",
+    "name": "Pauză de cafea",
+    "tier": "Clasic",
+    "tierId": "classic",
+    "price": 239,
+    "occasion": ["Aniversare", "Mulțumesc", "Corporate"],
+    "alcohol": false,
+    "stock": "available",
+    "bestseller": true,
+    "description": "Pentru dimineți tihnite și conversații care mai pot aștepta.",
+    "photos": [
+      {"url":"https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=85","alt":"Selecție de cafea și bunătăți ambalate pentru cadou"},
+      {"url":"https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1000&q=85","alt":"Cafea proaspăt preparată într-o ceașcă"},
+      {"url":"https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1000&q=85","alt":"Coș cadou pregătit pentru a fi oferit"}
+    ],
+    "items":[
+      {"name":"Cafea de origine, prăjire medie","amount":"250 g","producer":"Prăjitoria Nord"},
+      {"name":"Biscuiți cu migdale","amount":"180 g","producer":"Cuptorul Bunicii"},
+      {"name":"Ciocolată neagră 70%","amount":"100 g","producer":"Atelier Cacao"},
+      {"name":"Miere polifloră","amount":"250 g","producer":"Stupina Dealul Florilor"},
+      {"name":"Dulceață de afine","amount":"200 g","producer":"Cămara cu Rost"},
+      {"name":"Cană ceramică lucrată manual","amount":"1 buc.","producer":"Atelier Lut"}
+    ],
+    "ingredients":"Cafea 100%; făină de grâu, migdale, unt (lapte), ou; cacao, masă de cacao, zahăr; miere; afine, zahăr.",
+    "allergens":"Conține gluten, migdale, lapte și ou. Poate conține urme de alte fructe cu coajă.",
+    "producerContact":"Contact producători: [completează datele de contact înainte de lansare]. Verifică lotul și eticheta fiecărui produs."
+  },
+  {
+    "id":"primavara-in-cadou",
+    "name":"Primăvară în dar",
+    "tier":"Clasic",
+    "tierId":"classic",
+    "price":279,
+    "occasion":["1 și 8 Martie","Aniversare","Nou-născut"],
+    "alcohol":false,
+    "stock":"available",
+    "bestseller":true,
+    "description":"Culori blânde, flori uscate și arome de primăvară.",
+    "photos":[
+      {"url":"https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1200&q=85","alt":"Buchet delicat de flori de primăvară"},
+      {"url":"https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=1000&q=85","alt":"Detaliu cu flori proaspete"},
+      {"url":"https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1000&q=85","alt":"Cadou de primăvară ambalat cu grijă"}
+    ],
+    "items":[
+      {"name":"Săpun natural cu lavandă","amount":"100 g","producer":"Atelier Curat"},
+      {"name":"Lumânare din ceară de soia","amount":"120 g","producer":"Lumină Blândă"},
+      {"name":"Ceai de flori și fructe","amount":"50 g","producer":"Plante de Acasă"},
+      {"name":"Miere de salcâm","amount":"250 g","producer":"Stupina Dealul Florilor"},
+      {"name":"Drajeuri de ciocolată","amount":"100 g","producer":"Atelier Cacao"},
+      {"name":"Flori uscate de sezon","amount":"1 buchet","producer":"Floare de Câmp"}
+    ],
+    "ingredients":"Ingrediente complete și INCI sunt pe ambalajul fiecărui produs.",
+    "allergens":"Verificați eticheta produselor alimentare pentru alergeni.",
+    "producerContact":"Contact producători: [completează datele de contact înainte de lansare]. Verifică lotul și eticheta fiecărui produs."
+  },
+  {
+    "id":"masa-de-paste",
+    "name":"Masa de Paște",
+    "tier":"Premium",
+    "tierId":"premium",
+    "price":389,
+    "occasion":["Paște","Mulțumesc"],
+    "alcohol":false,
+    "stock":"available",
+    "bestseller":false,
+    "description":"Bunătăți locale pentru o masă de sărbătoare împărțită cu drag.",
+    "photos":[
+      {"url":"https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1200&q=85","alt":"Selecție atentă de produse de sărbătoare"},
+      {"url":"https://images.unsplash.com/photo-1478145046317-39f10e56b5e9?auto=format&fit=crop&w=1000&q=85","alt":"Masă festivă pregătită pentru familie"},
+      {"url":"https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1000&q=85","alt":"Coș cu produse tradiționale pentru Paște"}
+    ],
+    "items":[
+      {"name":"Cozonac cu nucă","amount":"500 g","producer":"Cuptorul Bunicii"},
+      {"name":"Dulceață de cireșe amare","amount":"200 g","producer":"Cămara cu Rost"},
+      {"name":"Miere de tei","amount":"250 g","producer":"Stupina Dealul Florilor"},
+      {"name":"Nuci coapte cu miere","amount":"150 g","producer":"Cămara cu Rost"},
+      {"name":"Ceai negru cu citrice","amount":"60 g","producer":"Plante de Acasă"},
+      {"name":"Ciocolată cu alune","amount":"100 g","producer":"Atelier Cacao"},
+      {"name":"Lumânare decorativă","amount":"1 buc.","producer":"Lumină Blândă"},
+      {"name":"Felicitare ilustrată","amount":"1 buc.","producer":"Hârtie cu Poveste"}
+    ],
+    "ingredients":"Făină de grâu, nucă, lapte, ou, zahăr; cireșe, miere, ceai, cacao și alune.",
+    "allergens":"Conține gluten, nuci, lapte și ou. Poate conține urme de soia și alte fructe cu coajă.",
+    "producerContact":"Contact producători: [completează datele de contact înainte de lansare]. Verifică lotul și eticheta fiecărui produs."
+  },
+  {
+    "id":"bun-venit-mic",
+    "name":"Bun venit, micuțule",
+    "tier":"Premium",
+    "tierId":"premium",
+    "price":429,
+    "occasion":["Nou-născut","Aniversare"],
+    "alcohol":false,
+    "stock":"available",
+    "bestseller":true,
+    "description":"Un dar gândit cu blândețe pentru o familie la început de drum.",
+    "photos":[
+      {"url":"https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=1200&q=85","alt":"Cadou delicat pentru un nou-născut"},
+      {"url":"https://images.unsplash.com/photo-1544126592-807ade215a0b?auto=format&fit=crop&w=1000&q=85","alt":"Păturică moale și obiecte pentru bebeluș"},
+      {"url":"https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1000&q=85","alt":"Cadou pentru bebeluș ambalat într-un coș"}
+    ],
+    "items":[
+      {"name":"Păturică din bumbac organic","amount":"80 × 100 cm","producer":"Fir cu Fir"},
+      {"name":"Jucărie zornăitoare din lemn","amount":"1 buc.","producer":"Lemn Bun"},
+      {"name":"Săpun delicat, fără parfum","amount":"90 g","producer":"Atelier Curat"},
+      {"name":"Lumânare din ceară de soia","amount":"120 g","producer":"Lumină Blândă"},
+      {"name":"Ceai de plante pentru părinți","amount":"40 g","producer":"Plante de Acasă"},
+      {"name":"Miere de salcâm","amount":"250 g","producer":"Stupina Dealul Florilor"}
+    ],
+    "ingredients":"Ingrediente alimentare și INCI sunt indicate pe ambalajele originale.",
+    "allergens":"Conține miere; nu se oferă copiilor sub 12 luni. Verificați eticheta produselor.",
+    "producerContact":"Contact producători: [completează datele de contact înainte de lansare]. Verifică lotul și eticheta fiecărui produs."
+  },
+  {
+    "id":"seara-de-sarbatoare",
+    "name":"Seară de sărbătoare",
+    "tier":"Premium",
+    "tierId":"premium",
+    "price":479,
+    "occasion":["Crăciun","Aniversare","Mulțumesc"],
+    "alcohol":true,
+    "stock":"available",
+    "bestseller":false,
+    "description":"O selecție festivă cu vin românesc, pentru o seară pe îndelete.",
+    "photos":[
+      {"url":"https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1200&q=85","alt":"Vin roșu românesc și produse pentru o seară festivă"},
+      {"url":"https://images.unsplash.com/photo-1516594798947-e65505dbb29d?auto=format&fit=crop&w=1000&q=85","alt":"Pahar de vin și detaliu de masă festivă"},
+      {"url":"https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1000&q=85","alt":"Pachet premium cu delicatese și vin"}
+    ],
+    "items":[
+      {"name":"Vin roșu sec, DOC","amount":"750 ml","producer":"Crama Dealurile Soarelui"},
+      {"name":"Brânză maturată","amount":"180 g","producer":"Ferma Valea Mică"},
+      {"name":"Crackers cu rozmarin","amount":"120 g","producer":"Cuptorul Bunicii"},
+      {"name":"Dulceață de ceapă roșie","amount":"150 g","producer":"Cămara cu Rost"},
+      {"name":"Ciocolată neagră cu portocală","amount":"100 g","producer":"Atelier Cacao"},
+      {"name":"Lumânare din ceară de soia","amount":"120 g","producer":"Lumină Blândă"},
+      {"name":"Nuci coapte","amount":"120 g","producer":"Cămara cu Rost"},
+      {"name":"Felicitare ilustrată","amount":"1 buc.","producer":"Hârtie cu Poveste"}
+    ],
+    "ingredients":"Struguri; lapte; făină de grâu; ceapă, zahăr; cacao, portocală; nuci.",
+    "allergens":"Conține sulfiți, lapte, gluten și nuci. Vânzarea băuturilor alcoolice este destinată exclusiv persoanelor majore.",
+    "producerContact":"Contact producători: [completează datele de contact înainte de lansare]. Verifică lotul și eticheta fiecărui produs."
+  },
+  {
+    "id":"craciun-cu-rost",
+    "name":"Crăciun cu rost",
+    "tier":"Luxury / Corporate",
+    "tierId":"luxury",
+    "price":649,
+    "occasion":["Crăciun","Corporate","Mulțumesc"],
+    "alcohol":false,
+    "stock":"available",
+    "bestseller":true,
+    "description":"Un dar generos, cu produse de la mici producători români.",
+    "photos":[
+      {"url":"https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=1200&q=85","alt":"Coș de Crăciun cu decor festiv și produse locale"},
+      {"url":"https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=1000&q=85","alt":"Detaliu de ambalaj și panglică de sărbătoare"},
+      {"url":"https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=1000&q=85","alt":"Cadou de Crăciun împachetat pentru livrare"}
+    ],
+    "items":[
+      {"name":"Cozonac cu nucă și cacao","amount":"500 g","producer":"Cuptorul Bunicii"},
+      {"name":"Miere de pădure","amount":"400 g","producer":"Stupina Dealul Florilor"},
+      {"name":"Cafea de origine","amount":"250 g","producer":"Prăjitoria Nord"},
+      {"name":"Ciocolată artizanală","amount":"150 g","producer":"Atelier Cacao"},
+      {"name":"Dulceață de prune cu scorțișoară","amount":"200 g","producer":"Cămara cu Rost"},
+      {"name":"Nuci și migdale coapte","amount":"200 g","producer":"Cămara cu Rost"},
+      {"name":"Ceai de iarnă","amount":"60 g","producer":"Plante de Acasă"},
+      {"name":"Lumânare din ceară de soia","amount":"180 g","producer":"Lumină Blândă"},
+      {"name":"Ornament din ceramică","amount":"1 buc.","producer":"Atelier Lut"},
+      {"name":"Felicitare cu mesaj personalizat","amount":"1 buc.","producer":"Hârtie cu Poveste"}
+    ],
+    "ingredients":"Făină de grâu, nucă, lapte, ou; miere; cafea; cacao; prune și scorțișoară; nuci și migdale.",
+    "allergens":"Conține gluten, nuci, migdale, lapte și ou. Poate conține urme de soia.",
+    "producerContact":"Contact producători: [completează datele de contact înainte de lansare]. Verifică lotul și eticheta fiecărui produs."
+  },
+  {
+    "id":"darul-parteneriatului",
+    "name":"Darul parteneriatului",
+    "tier":"Luxury / Corporate",
+    "tierId":"luxury",
+    "price":790,
+    "occasion":["Corporate","Aniversare","Crăciun"],
+    "alcohol":true,
+    "stock":"available",
+    "bestseller":false,
+    "description":"O selecție premium care se poate personaliza cu panglică și felicitare de brand.",
+    "photos":[
+      {"url":"https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1200&q=85","alt":"Coș premium cu produse atent alese și ambalaj elegant"},
+      {"url":"https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1000&q=85","alt":"Vin de la o cramă românească pentru coșul premium"},
+      {"url":"https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=1000&q=85","alt":"Coș corporate ambalat cu panglică"}
+    ],
+    "items":[
+      {"name":"Vin roșu sec, DOC","amount":"750 ml","producer":"Crama Dealurile Soarelui"},
+      {"name":"Cafea de origine, ediție specială","amount":"250 g","producer":"Prăjitoria Nord"},
+      {"name":"Brânză maturată","amount":"180 g","producer":"Ferma Valea Mică"},
+      {"name":"Biscuiți cu parmezan","amount":"150 g","producer":"Cuptorul Bunicii"},
+      {"name":"Miere de pădure","amount":"400 g","producer":"Stupina Dealul Florilor"},
+      {"name":"Dulceață de smochine","amount":"200 g","producer":"Cămara cu Rost"},
+      {"name":"Ciocolată neagră cu alune","amount":"120 g","producer":"Atelier Cacao"},
+      {"name":"Nuci coapte","amount":"150 g","producer":"Cămara cu Rost"},
+      {"name":"Lumânare premium","amount":"180 g","producer":"Lumină Blândă"},
+      {"name":"Felicitare și panglică personalizate","amount":"1 set","producer":"Maison Dar"}
+    ],
+    "ingredients":"Ingrediente și valori nutriționale sunt indicate pe ambalajul original al fiecărui produs.",
+    "allergens":"Conține sulfiți, lapte, gluten și alune. Poate conține urme de alte fructe cu coajă.",
+    "producerContact":"Contact producători: [completează datele de contact înainte de lansare]. Verifică lotul și eticheta fiecărui produs."
+  }
+]

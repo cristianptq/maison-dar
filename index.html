@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Coșuri cadou alese cu grijă, livrate în România. Descoperă colecțiile noastre sau cere un coș personalizat.">
+  <title>Maison Dar — coșuri cadou cu rost</title>
+  <script>
+    (() => {
+      const param = new URLSearchParams(window.location.search).get("scoutTheme");
+      const theme =
+        param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Sari la conținut</a>
+  <div class="topline">Pregătit cu grijă în România <span aria-hidden="true">·</span> Livrare în toată țara</div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Maison Dar — pagina principală">
+      <svg class="brand-mark" viewBox="0 0 48 48" fill="none" stroke="var(--cp-brand-velvet)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M24 29V10m0 9c-5-6-11-5-12-1 4 4 9 4 12 1Zm0-2c5-7 11-5 12-1-4 4-9 4-12 1ZM8 29c3 8 8 12 16 12s13-4 16-12H8Zm5 6h22m-18 4h14"/>
+      </svg>
+      <strong>Maison Dar</strong>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Deschide meniul">
+      <span></span><span></span>
+    </button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Navigare principală">
+      <a href="#shop">Coșuri cadou</a>
+      <a href="#custom">Coș personalizat</a>
+      <a href="#corporate">Pentru companii</a>
+      <a href="#about">Povestea noastră</a>
+      <a href="#contact">Contact</a>
+      <div class="language-switch" role="group" aria-label="Alege limba">
+        <button type="button" data-language="ro" lang="ro" aria-label="Română" aria-pressed="true">RO</button>
+        <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+        <button type="button" data-language="de" lang="de" aria-label="Deutsch" aria-pressed="false">DE</button>
+      </div>
+    </nav>
+    <a class="header-cta" href="#shop">Alege un coș <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <footer id="site-footer"></footer>
+  <div id="cookie-notice" class="cookie-notice" role="dialog" aria-label="Preferințe cookie" hidden>
+    <div><strong>Preferințele tale contează</strong><p>Folosim doar cookie-uri esențiale pentru funcționarea site-ului. Nu folosim instrumente de analiză sau publicitate.</p></div>
+    <div class="cookie-actions">
+      <button class="button button-outline" type="button" data-cookie-choice="refuse">Refuză</button>
+      <button class="button button-primary" type="button" data-cookie-choice="accept">Acceptă</button>
+    </div>
+  </div>
+</body>
+</html>
