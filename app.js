@@ -190,7 +190,9 @@ function initializeGomagWidgets() {
     };
     script.onerror = showGomagError;
     const handleGomagError = (event) => {
-      if (!event.filename?.startsWith("https://maisondar.gomag.ro/buy/")) return;
+      const gomagScriptError = event.filename?.startsWith("https://maisondar.gomag.ro/buy/");
+      const crossOriginScriptError = !event.filename && event.message === "Script error.";
+      if (!gomagScriptError && !crossOriginScriptError) return;
       showGomagError();
       window.removeEventListener("error", handleGomagError);
     };
