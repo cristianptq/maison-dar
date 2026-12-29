@@ -357,7 +357,7 @@
   "Servicii terțe": "Drittanbieter",
   "Imaginile demonstrative sunt încărcate de la Unsplash, formularele pot trimite date către furnizorul configurat, iar coșul și finalizarea comenzii se desfășoară prin Gomag după folosirea butonului de cumpărare. Consultă politicile furnizorilor și completează detaliile privind prelucrarea datelor înainte de lansare.": "Beispielbilder werden von Unsplash geladen, Formulare können Daten an den konfigurierten Anbieter senden; Warenkorb und Checkout werden nach Nutzung des Kaufbuttons über Gomag abgewickelt. Prüfe die Richtlinien der Anbieter und ergänze die Angaben zur Datenverarbeitung vor dem Start.",
   "Comanda se finalizează în Gomag. Adresa și livrarea se completează acolo; mesajul cadou sau data preferată se pot alege numai dacă sunt configurate în checkout.": "Der Checkout erfolgt über Gomag. Lieferadresse und Versandart gibst du dort ein; Grußnachricht und Wunschtermin sind nur verfügbar, wenn sie im Checkout eingerichtet sind.",
-  "Butonul de cumpărare Gomag nu s-a încărcat. Încearcă să reîncarci pagina.": "Der Gomag-Kaufbutton wurde nicht geladen. Bitte lade die Seite erneut.",
+  "Checkout-ul Gomag nu este disponibil momentan. Încearcă din nou mai târziu.": "Der Gomag-Checkout ist derzeit nicht verfügbar. Bitte versuche es später erneut.",
   "Comandă prin Gomag": "Über Gomag bestellen",
   "Retururi și retragerea din contract": "Rückgabe und Widerruf",
   "Șablon informativ — verifică textul și procedura cu un specialist înainte de publicare.": "Informationsvorlage — lass Text und Verfahren vor der Veröffentlichung fachkundig prüfen.",

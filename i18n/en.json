@@ -363,7 +363,7 @@
   "Servicii terțe": "Third-party services",
   "Imaginile demonstrative sunt încărcate de la Unsplash, formularele pot trimite date către furnizorul configurat, iar coșul și finalizarea comenzii se desfășoară prin Gomag după folosirea butonului de cumpărare. Consultă politicile furnizorilor și completează detaliile privind prelucrarea datelor înainte de lansare.": "Sample images load from Unsplash, forms may send data to the configured provider, and the cart and checkout are handled by Gomag after the buy button is used. Review provider policies and complete the data-processing details before launch.",
   "Comanda se finalizează în Gomag. Adresa și livrarea se completează acolo; mesajul cadou sau data preferată se pot alege numai dacă sunt configurate în checkout.": "Checkout is completed in Gomag. Enter the delivery address and method there; gift messages and preferred dates are available only if configured in checkout.",
-  "Butonul de cumpărare Gomag nu s-a încărcat. Încearcă să reîncarci pagina.": "The Gomag purchase button failed to load. Try reloading the page.",
+  "Checkout-ul Gomag nu este disponibil momentan. Încearcă din nou mai târziu.": "Gomag checkout is not available right now. Please try again later.",
   "Comandă prin Gomag": "Order through Gomag",
   "Retururi și retragerea din contract": "Returns and contract withdrawal",
   "Șablon informativ — verifică textul și procedura cu un specialist înainte de publicare.": "Information template — have a specialist review the text and procedure before publication.",

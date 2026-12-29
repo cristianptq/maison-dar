@@ -212,24 +212,27 @@ h3 { font-size: 1.3rem; }
   align-items: center; justify-content: space-between; gap: 12px; padding: 12px;
   border: 1px solid var(--cp-border); border-radius: 16px; background: var(--cp-panel-strong); box-shadow: var(--cp-shadow);
 }
-.gomag-widget { width: max-content; max-width: 100%; }
-.gomag-widget .Gomag.buyWdg {
+.detail-info > .Gomag.buyWdg,
+.gomag-sticky-order > .Gomag.buyWdg {
   width: auto !important; max-width: 100%; padding: 0 !important; float: none !important;
 }
-.gomag-widget .Gomag.buyWdg .box { width: auto; max-width: 100%; }
-.gomag-widget .Gomag .btn.cmd {
+.detail-info > .Gomag.buyWdg .box,
+.gomag-sticky-order > .Gomag.buyWdg .box { width: auto; max-width: 100%; }
+.detail-info > .Gomag.buyWdg .btn.cmd,
+.gomag-sticky-order > .Gomag.buyWdg .btn.cmd {
   min-height: 48px; padding: 12px 22px !important; border-radius: .625rem !important;
   background: var(--cp-brand-velvet) !important; color: var(--cp-accent-fg) !important;
   font-family: inherit !important; font-size: .92rem !important; font-weight: 650;
   text-transform: none;
 }
-.gomag-widget .Gomag a:focus-visible {
+.detail-info > .Gomag.buyWdg a:focus-visible,
+.gomag-sticky-order > .Gomag.buyWdg a:focus-visible {
   outline: 2px solid var(--cp-brand-velvet) !important; outline-offset: 3px;
 }
 .gomag-message { margin-top: 10px; }
 .gomag-sticky-order > span { min-width: 0; }
-.gomag-widget-sticky { flex: 0 0 auto; max-width: 170px; }
-.gomag-widget-sticky .Gomag .btn.cmd { min-height: 44px; padding: 10px 12px !important; }
+.gomag-sticky-order > .Gomag.buyWdg { flex: 0 0 auto; max-width: 170px; }
+.gomag-sticky-order > .Gomag.buyWdg .btn.cmd { min-height: 44px; padding: 10px 12px !important; }
 .form-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(250px, .8fr); gap: 36px; align-items: start; }
 .form-card { padding: clamp(22px, 4vw, 38px); border: 1px solid var(--cp-border); border-radius: 16px; background: var(--cp-surface); }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }

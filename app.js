@@ -182,12 +182,19 @@ function initializeGomagWidgets() {
     const script = document.createElement("script");
     script.src = "https://maisondar.gomag.ro/buy/button.js";
     script.async = true;
-    script.onerror = () => {
+    const showGomagError = () => {
       document.querySelectorAll("[data-gomag-error]").forEach((message) => {
         message.hidden = false;
         message.textContent = localizedText(message.textContent.trim());
       });
     };
+    script.onerror = showGomagError;
+    const handleGomagError = (event) => {
+      if (!event.filename?.startsWith("https://maisondar.gomag.ro/buy/")) return;
+      showGomagError();
+      window.removeEventListener("error", handleGomagError);
+    };
+    window.addEventListener("error", handleGomagError);
     document.head.appendChild(script);
   }
 
@@ -467,7 +474,7 @@ function renderBasket(id) {
           ${basket.gomagWidgetId
             ? `<div class="gomag-widget" data-gomag-widget="${escapeHtml(basket.gomagWidgetId)}" id="__G${escapeHtml(basket.gomagWidgetId)}" role="group" aria-label="Comandă prin Gomag"></div>
               <p class="form-hint gomag-message">Comanda se finalizează în Gomag. Adresa și livrarea se completează acolo; mesajul cadou sau data preferată se pot alege numai dacă sunt configurate în checkout.</p>
-              <p class="field-error" data-gomag-error role="status" hidden>Butonul de cumpărare Gomag nu s-a încărcat. Încearcă să reîncarci pagina.</p>`
+              <p class="field-error" data-gomag-error role="status" hidden>Checkout-ul Gomag nu este disponibil momentan. Încearcă din nou mai târziu.</p>`
             : `<form class="form-card" id="basket-options" style="margin-top:24px;padding:20px">
             <h3>Detalii pentru darul tău</h3>
             <div class="form-grid">
