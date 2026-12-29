@@ -26,6 +26,7 @@ Deschide `data/baskets.json`. Catalogul este o listă JSON; fiecare coș are:
 
 - `id`: identificator unic, cu litere mici și cratime;
 - `name`, `description`, `tier`, `tierId`, `price`;
+- opțional, `discountPrice`, `lowestPrice30Days` pentru o reducere și `gomagWidgetId` pentru butonul de cumpărare Gomag;
 - `occasion`: una sau mai multe ocazii. Valorile recomandate sunt `Crăciun`, `Paște`, `1 și 8 Martie`, `Aniversare`, `Nou-născut`, `Mulțumesc` și `Corporate`;
 - `alcohol`: `true` sau `false`;
 - `stock`: `available` sau `out-of-stock`; opțional, setează `active` la `false` ca să ascunzi un produs;
@@ -67,9 +68,11 @@ Cererea pentru coșul personalizat este împărțită în preferințe, restricț
 
 ## Checkout găzduit (Gomag sau Shopify)
 
-În `config.js`, setează `checkoutUrl` la pagina de checkout găzduită. Poți include `{productId}` în URL; site-ul îl înlocuiește cu identificatorul coșului ales. Până când există un URL, butonul de checkout rămâne dezactivat, iar pagina precizează că este doar o previzualizare.
+Coșul „Mulțumesc din inimă” este conectat prin butonul Gomag cu ID-ul widgetului `2`, configurat în `data/baskets.json`. Widgetul este încărcat o singură dată de la `maisondar.gomag.ro` și afișează butonul în pagina coșului și în bara fixă de pe mobil. Pentru a conecta un alt produs, configurează produsul și butonul de cumpărare în Gomag, verifică prețul și moneda, apoi setează `gomagWidgetId` pe ID-ul nou. Nu copia codul script în șablonul paginii: paginile sunt randate din JavaScript, iar scripturile inserate ca HTML nu se execută.
 
-Înainte de lansare, înlocuiește pagina placeholder cu fluxul furnizorului ales și verifică faptul că acesta colectează separat datele clientului, adresa destinatarului, data de livrare, mesajul cadou, taxele, discounturile și consimțămintele necesare. Nu transmite date personale prin parametri URL.
+Pentru coșul conectat, prețul afișat pe site trebuie să corespundă cu produsul Gomag. În exemplul actual, prețul este 119 RON, prețul obișnuit este 149 RON, iar cel mai mic preț din ultimele 30 de zile este 149 RON. Actualizează aceste câmpuri în ambele locuri și verifică stocul înainte de publicare. Adresa și livrarea se introduc la checkout-ul Gomag; mesajul cadou și data preferată funcționează numai dacă ai configurat colectarea lor acolo. Site-ul nu transmite aceste câmpuri către Gomag.
+
+Înainte de lansare, verifică fluxul Gomag pe telefon și desktop fără a finaliza o comandă reală și completează informațiile despre procesarea datelor în paginile de confidențialitate/cookie-uri. Butonul și limba interfeței de checkout sunt controlate de Gomag; configurează separat limbile magazinului, deoarece selectorul de limbă al site-ului nu traduce conținutul extern. Coșurile fără `gomagWidgetId` păstrează butonul placeholder. `checkoutUrl` rămâne disponibil pentru integrarea generică și se setează în `config.js`; poți include `{productId}` în URL.
 
 ## Date de completat înainte de lansare
 

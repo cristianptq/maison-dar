@@ -9,6 +9,7 @@ let activeLanguage = ["ro", "en", "de"].includes(localStorage.getItem("cuib-lang
   : "ro";
 let localeDictionaries = { en: {}, de: {} };
 let currentPageTitle = "Coșuri cadou cu rost";
+let gomagButtonLoaderStarted = false;
 const originalTextNodes = new WeakMap();
 const originalAttributes = new WeakMap();
 const originalFormMessages = new WeakMap();
@@ -27,6 +28,13 @@ function localizedText(source) {
 
   const money = source.match(/^(\d+) RON$/);
   if (money) return localizedMoneyText(Number(money[1]));
+  const lowestPrice = source.match(/^(· )?Cel mai mic preț în ultimele 30 de zile: (\d+) RON$/);
+  if (lowestPrice) {
+    const label = activeLanguage === "en"
+      ? "Lowest price in the last 30 days"
+      : "Niedrigster Preis der letzten 30 Tage";
+    return `${lowestPrice[1] || ""}${label}: ${localizedMoneyText(Number(lowestPrice[2]))}`;
+  }
   const productSummary = source.match(/^(\d+) produse · (Fără alcool|Conține alcool) · Ocazii: (.+)$/);
   if (productSummary) {
     const occasions = productSummary[3].split(", ").map((occasion) => localizedText(occasion)).join(", ");
@@ -156,6 +164,38 @@ function selectLanguage(language) {
   sortOccasionDropdowns();
   const budgetInput = document.querySelector("#custom-budget");
   if (budgetInput) syncCustomBudgetValidation(budgetInput);
+}
+function initializeGomagWidgets() {
+  const widgets = Array.from(document.querySelectorAll("[data-gomag-widget]"));
+  if (!widgets.length) return;
+
+  const widgetId = widgets[0].dataset.gomagWidget;
+  if (!widgetId) return;
+  const targetId = `__G${widgetId}`;
+
+  if (!gomagButtonLoaderStarted) {
+    gomagButtonLoaderStarted = true;
+    window.GomagObj = { u: "https://maisondar.gomag.ro", o: widgetId };
+    window.Gomag = window.Gomag || function (...args) {
+      (window.Gomag.q = window.Gomag.q || []).push(args);
+    };
+    const script = document.createElement("script");
+    script.src = "https://maisondar.gomag.ro/buy/button.js";
+    script.async = true;
+    script.onerror = () => {
+      document.querySelectorAll("[data-gomag-error]").forEach((message) => {
+        message.hidden = false;
+        message.textContent = localizedText(message.textContent.trim());
+      });
+    };
+    document.head.appendChild(script);
+  }
+
+  widgets.forEach((widget) => {
+    if (widget.id !== targetId) {
+      window.Gomag("display", widgetId, widget.id);
+    }
+  });
 }
 
 const localDateString = (daysFromToday = 0) => {
@@ -424,7 +464,11 @@ function renderBasket(id) {
           <h3>Ingrediente</h3><p>${escapeHtml(basket.ingredients)}</p>
           <h3>Alergeni și atenționări</h3><p>${escapeHtml(basket.allergens)}</p>
           <p class="form-hint">${escapeHtml(basket.producerContact)}</p>
-          <form class="form-card" id="basket-options" style="margin-top:24px;padding:20px">
+          ${basket.gomagWidgetId
+            ? `<div class="gomag-widget" data-gomag-widget="${escapeHtml(basket.gomagWidgetId)}" id="__G${escapeHtml(basket.gomagWidgetId)}" role="group" aria-label="Comandă prin Gomag"></div>
+              <p class="form-hint gomag-message">Comanda se finalizează în Gomag. Adresa și livrarea se completează acolo; mesajul cadou sau data preferată se pot alege numai dacă sunt configurate în checkout.</p>
+              <p class="field-error" data-gomag-error role="status" hidden>Butonul de cumpărare Gomag nu s-a încărcat. Încearcă să reîncarci pagina.</p>`
+            : `<form class="form-card" id="basket-options" style="margin-top:24px;padding:20px">
             <h3>Detalii pentru darul tău</h3>
             <div class="form-grid">
               <div class="field field-full"><label for="gift-message">Mesaj pe felicitare (opțional)</label><textarea id="gift-message" name="giftMessage" maxlength="240" placeholder="Scrie câteva cuvinte din inimă"></textarea></div>
@@ -432,12 +476,14 @@ function renderBasket(id) {
               <div class="field field-full"><label for="delivery-area">Zona de livrare (opțional)</label><select id="delivery-area" name="deliveryArea" aria-describedby="delivery-date-note"><option value="">Alege zona</option><option value="sibiu">Sibiu și maximum 30 km</option><option value="other">Altă localitate</option></select></div>
               <div class="field field-full"><label for="delivery-date">Data preferată de livrare</label><input id="delivery-date" name="deliveryDate" type="date" min="${localDateString(1)}" aria-describedby="delivery-date-note"><small class="form-hint" id="delivery-date-note" aria-live="polite">Alege metoda și zona de livrare pentru a calcula prima dată disponibilă.</small></div>
             </div>
-          </form>
+          </form>`}
         </div>
       </div>
     </section>
-    <div class="sticky-order"><span><strong>${escapeHtml(basket.name)}</strong><br>${moneyText(currentPrice(basket))}</span><a class="button button-primary" data-basket-checkout href="#checkout/${encodeURIComponent(basket.id)}">Continuă <span aria-hidden="true">→</span></a></div>
-    <div class="section" style="padding-top:0"><a class="button button-primary" data-basket-checkout href="#checkout/${encodeURIComponent(basket.id)}">Continuă spre comandă</a> <span class="form-hint">Vei putea completa separat datele destinatarului.</span></div>`;
+    <div class="sticky-order${basket.gomagWidgetId ? " gomag-sticky-order" : ""}"><span><strong>${escapeHtml(basket.name)}</strong><br>${moneyText(currentPrice(basket))}</span>${basket.gomagWidgetId
+      ? `<div class="gomag-widget gomag-widget-sticky" data-gomag-widget="${escapeHtml(basket.gomagWidgetId)}" id="__G${escapeHtml(basket.gomagWidgetId)}-sticky" role="group" aria-label="Comandă prin Gomag"></div>`
+      : `<a class="button button-primary" data-basket-checkout href="#checkout/${encodeURIComponent(basket.id)}">Continuă <span aria-hidden="true">→</span></a>`}</div>
+    ${basket.gomagWidgetId ? "" : `<div class="section" style="padding-top:0"><a class="button button-primary" data-basket-checkout href="#checkout/${encodeURIComponent(basket.id)}">Continuă spre comandă</a> <span class="form-hint">Vei putea completa separat datele destinatarului.</span></div>`}`;
 }
 
 function renderCustom() {
@@ -661,15 +707,15 @@ const legalPages = {
       ["Date colectate și scop", "Formularele pot colecta nume, date de contact, preferințe despre coș, date de livrare și, dacă soliciți factură, date de facturare. Nu introduce date medicale inutile; menționează alergiile strict necesare pregătirii produselor."],
       ["Temei și păstrare", "[Completează temeiurile juridice, termenele de păstrare, destinatarii (de exemplu, curierul și serviciul de formulare) și mecanismul de ștergere.]"],
       ["Drepturile tale", "Poți solicita accesul, rectificarea sau ștergerea datelor și îți poți exercita celelalte drepturi prevăzute de lege, contactând operatorul."],
-      ["Furnizori externi", "Formularele pot fi procesate de serviciul terț configurat de operator. Consultă politica furnizorului înainte de activare și menționează transferurile de date, dacă există."]
+      ["Furnizori externi", "Formularele pot fi procesate de serviciul terț configurat de operator. Comenzile, datele de livrare și plățile sunt gestionate prin Gomag după alegerea cumpărării. Consultă politicile furnizorilor și precizează rolurile, transferurile și perioadele de păstrare înainte de lansare."]
     ]
   },
   cookies: {
     title: "Politica de cookie-uri",
-    intro: "Site-ul folosește doar stocarea locală necesară pentru a reține preferința ta privind bannerul și limba de afișare. Nu sunt activate instrumente de analiză sau publicitate.",
+    intro: "Site-ul folosește stocarea locală pentru preferința bannerului și limba de afișare. Widgetul de cumpărare folosește cookie-ul esențial _gomag_id, cu valabilitate de până la 30 de zile, pentru păstrarea coșului Gomag. Nu sunt activate instrumente de analiză sau publicitate.",
     sections: [
       ["Preferința cookie", "Alegerea „Acceptă” sau „Refuză” este memorată în browser pentru a nu afișa bannerul la fiecare vizită. Nu schimbă funcțiile de bază ale site-ului."],
-      ["Servicii terțe", "Imaginile demonstrative sunt încărcate de la Unsplash, iar formularele pot trimite date către furnizorul de formulare ales. Actualizează această politică dacă activezi alte tehnologii."]
+      ["Servicii terțe", "Imaginile demonstrative sunt încărcate de la Unsplash, formularele pot trimite date către furnizorul configurat, iar coșul și finalizarea comenzii se desfășoară prin Gomag după folosirea butonului de cumpărare. Consultă politicile furnizorilor și completează detaliile privind prelucrarea datelor înainte de lansare."]
     ]
   },
   returns: {
@@ -850,6 +896,7 @@ function render() {
     case "checkout": main.innerHTML = renderCheckout(id); break;
     default: main.innerHTML = notFound();
   }
+  initializeGomagWidgets();
   const nav = document.querySelector("#primary-nav");
   const toggle = document.querySelector(".menu-toggle");
   nav?.classList.remove("is-open");
